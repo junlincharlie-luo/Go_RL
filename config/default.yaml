@@ -1,0 +1,43 @@
+board_size: 9
+komi: 7.5
+
+# Neural network
+num_res_blocks: 10
+num_filters: 128
+num_input_channels: 17
+num_history: 8
+
+# MCTS
+num_simulations: 400
+num_simulations_eval: 200
+c_puct: 1.5
+dirichlet_alpha: 0.15
+dirichlet_epsilon: 0.25
+temperature_threshold: 15  # moves before switching to deterministic
+
+# Self-play
+games_per_iteration: 100
+max_game_length: 200
+
+# Replay buffer
+replay_buffer_size: 100000
+augment_symmetry: true
+
+# Training
+batch_size: 256
+training_steps_per_iter: 1000
+learning_rate: 0.01
+lr_schedule:
+  - [100000, 0.001]
+  - [300000, 0.0001]
+momentum: 0.9
+weight_decay: 0.0001
+
+# Evaluation
+eval_games: 50
+eval_win_threshold: 0.55
+
+# Orchestrator
+num_iterations: 500
+checkpoint_dir: checkpoints
+log_dir: logs
